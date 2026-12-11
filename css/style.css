@@ -1,0 +1,374 @@
+/* =========================================================
+   Portfolio BUT R&T — feuille de style
+   Couleurs par compétence : Administrer (bleu), Connecter (vert),
+   Programmer (violet). Modifie les variables ci-dessous pour
+   changer tout le thème d'un coup.
+   ========================================================= */
+
+:root {
+  --fond: #f6f7f9;
+  --carte: #ffffff;
+  --texte: #1d2330;
+  --texte-doux: #5b6475;
+  --bordure: #e2e5eb;
+  --principal: #1f3a5f;
+
+  --administrer: #2563eb;
+  --connecter: #0d9488;
+  --programmer: #7c3aed;
+
+  --rayon: 12px;
+  --ombre: 0 1px 3px rgba(16, 24, 40, 0.08);
+  --largeur: 1000px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+a { color: var(--principal); }
+
+img { max-width: 100%; height: auto; }
+
+.conteneur {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- En-tête et navigation ---------- */
+
+.entete {
+  background: var(--carte);
+  border-bottom: 1px solid var(--bordure);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.entete .conteneur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.logo {
+  font-weight: 700;
+  color: var(--principal);
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--texte-doux);
+  font-size: 0.95rem;
+}
+
+.nav a:hover { background: var(--fond); color: var(--texte); }
+
+.nav a.actif { background: var(--principal); color: #fff; }
+
+/* ---------- Bandeau de page ---------- */
+
+.bandeau {
+  padding: 56px 0 40px;
+}
+
+.bandeau h1 {
+  font-size: 2.3rem;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.bandeau .sous-titre {
+  font-size: 1.15rem;
+  color: var(--texte-doux);
+  margin: 0;
+  max-width: 700px;
+}
+
+.bandeau .etiquette {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background: var(--couleur, var(--principal));
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-bottom: 14px;
+}
+
+.page-administrer { --couleur: var(--administrer); }
+.page-connecter   { --couleur: var(--connecter); }
+.page-programmer  { --couleur: var(--programmer); }
+
+/* ---------- Sections et cartes ---------- */
+
+section { margin-bottom: 48px; }
+
+h2 {
+  font-size: 1.5rem;
+  margin: 0 0 16px;
+}
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 24px;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* Cartes de compétence (page d'accueil) */
+.competence {
+  border-top: 5px solid var(--couleur);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.competence:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(16, 24, 40, 0.12);
+}
+
+.competence h3 { margin: 0 0 6px; color: var(--couleur); }
+.competence p { margin: 0 0 12px; color: var(--texte-doux); }
+.competence .lien { margin-top: auto; font-weight: 600; color: var(--couleur); }
+
+.competence.administrer { --couleur: var(--administrer); }
+.competence.connecter   { --couleur: var(--connecter); }
+.competence.programmer  { --couleur: var(--programmer); }
+
+/* ---------- Fiches de traces ---------- */
+
+.sommaire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.sommaire a {
+  display: block;
+  padding: 6px 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 99px;
+  background: var(--carte);
+  text-decoration: none;
+  font-size: 0.9rem;
+  color: var(--texte);
+}
+
+.sommaire a:hover { border-color: var(--couleur); color: var(--couleur); }
+
+.trace {
+  border-left: 5px solid var(--couleur, var(--principal));
+  margin-bottom: 28px;
+  scroll-margin-top: 90px;
+}
+
+.trace-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 4px;
+}
+
+.trace h2 { margin: 0; font-size: 1.35rem; }
+
+.type {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  white-space: nowrap;
+}
+
+.type.sae { background: var(--couleur); border-color: var(--couleur); color: #fff; }
+
+.meta {
+  color: var(--texte-doux);
+  font-size: 0.92rem;
+  margin: 0 0 18px;
+}
+
+.trace h3 {
+  font-size: 1rem;
+  margin: 18px 0 4px;
+  color: var(--couleur, var(--principal));
+}
+
+.trace p { margin: 0 0 8px; }
+
+.ac {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.ac li {
+  font-size: 0.85rem;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+}
+
+.bouton {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--couleur, var(--principal));
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.bouton:hover { filter: brightness(1.1); }
+
+/* ---------- « En clair » ----------
+   Résumé sans jargon de chaque trace, pour un employeur
+   qui n'est pas du métier. */
+
+.en-clair {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+}
+
+.trace .en-clair h3 { margin: 0 0 6px; color: var(--texte); }
+
+.en-clair p:last-child { margin-bottom: 0; }
+
+/* Liste de savoir-faire (page d'accueil) */
+.savoir-faire { margin: 0; padding-left: 20px; }
+.savoir-faire li { margin-bottom: 10px; }
+.savoir-faire li:last-child { margin-bottom: 0; }
+
+/* Extraits de code */
+pre {
+  margin: 8px 0 12px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #1d2330;
+  color: #e6e9ef;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+pre code { font-family: Consolas, "Courier New", monospace; }
+
+.illustration {
+  margin: 12px 0;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+}
+
+/* ---------- Texte à compléter ----------
+   Tout ce qui a la classe "a-completer" est surligné en jaune
+   pour que tu voies ce qu'il reste à écrire. Quand tu as remplacé
+   le texte, enlève la classe. Avant de rendre le portfolio,
+   cherche "a-completer" dans tous les fichiers : il ne doit plus y en avoir. */
+
+.a-completer {
+  background: #fff8db;
+  border: 1px dashed #e0b400;
+  border-radius: 6px;
+  padding: 2px 8px;
+  color: #6b5400;
+  font-style: italic;
+}
+
+p.a-completer, li.a-completer { display: block; }
+
+/* ---------- Brouillon à relire ----------
+   Texte proposé à partir de tes comptes rendus : surligné en bleu.
+   Relis-le, réécris-le avec tes mots, puis enlève la classe "brouillon". */
+
+.brouillon {
+  background: #eaf3ff;
+  border-left: 3px solid #5b9bf0;
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+
+li.brouillon { border-left-width: 3px; }
+
+/* ---------- Pied de page ---------- */
+
+.pied {
+  border-top: 1px solid var(--bordure);
+  background: var(--carte);
+  padding: 24px 0;
+  margin-top: 40px;
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+
+.pied .conteneur {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ---------- Petits écrans ---------- */
+
+@media (max-width: 640px) {
+  .bandeau { padding: 36px 0 28px; }
+  .bandeau h1 { font-size: 1.8rem; }
+  .carte { padding: 18px; }
+  .entete { position: static; }
+}

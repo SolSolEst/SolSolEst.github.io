@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connecter — Portfolio BUT R&amp;T</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-connecter">
+
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html">Sun CHAN-THIEN-LONG</a>
+      <ul class="nav">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="administrer.html">Administrer</a></li>
+        <li><a class="actif" href="connecter.html">Connecter</a></li>
+        <li><a href="programmer.html">Programmer</a></li>
+        <li><a href="bilan.html">Bilan</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!--
+    LÉGENDE
+    - Surligné en BLEU (class="brouillon") : brouillon rédigé à partir de tes comptes rendus.
+      Relis, corrige, réécris avec tes mots, puis enlève la classe.
+    - Surligné en JAUNE (class="a-completer") : à écrire toi-même.
+  -->
+
+  <main class="conteneur">
+
+    <div class="bandeau">
+      <span class="etiquette">Compétence 2</span>
+      <h1>Connecter les entreprises et les usagers</h1>
+      <p class="sous-titre">Comprendre, mesurer et déployer les supports de transmission : ici, un réseau WiFi.</p>
+    </div>
+
+    <ul class="sommaire">
+      <li><a href="#sae103-tp1">SAÉ 1.03 — Spectre et couverture WiFi</a></li>
+      <li><a href="#wifi-dbm">SAÉ 1.03 — Mesures en dBm</a></li>
+      <li><a href="#audit">SAÉ 1.03 — Audit WiFi (à venir)</a></li>
+    </ul>
+
+    <!-- ========== SAÉ 1.03 TP1 ========== -->
+    <article class="carte trace" id="sae103-tp1">
+      <div class="trace-entete">
+        <h2>Découvrir le canal de transmission WiFi</h2>
+        <span class="type sae">SAÉ 1.03 — TP1</span>
+      </div>
+      <p class="meta">Transmission WiFi · Travail individuel · 27 novembre 2026 · bâtiment RT</p>
+
+      <h3>Contexte</h3>
+      <p class="brouillon">Le WiFi utilise des ondes radio, partagées par tous les réseaux voisins. Ce premier TP servait à prendre en main un logiciel de mesure, à lire un spectre WiFi (réseaux visibles, canaux, puissance, sécurité) et à représenter la couverture d'un réseau sur le plan du bâtiment. C'est la base de l'audit WiFi demandé à la fin de la SAÉ.</p>
+
+      <h3>Ce que j'ai fait</h3>
+      <p class="brouillon">Avec WiFi Analyzer, j'ai relevé les réseaux visibles en salle de TP et converti leurs puissances de dBm en mW. J'ai ensuite fait des relevés en 2,4 GHz et en 5 GHz à deux endroits du bâtiment RT (points C et E), en notant pour chaque réseau le canal, la fréquence, la puissance et la sécurité. Enfin, j'ai mesuré le réseau RT-WIFI en quatre points (B, C, D et E), estimé les points intermédiaires par moyenne et colorié le plan selon cinq niveaux de puissance.</p>
+
+      <!-- Astuce : ajoute la carte colorée de la page 9 de ton compte rendu :
+      <img class="illustration" src="img/carte_rt_wifi.png" alt="Carte de couverture de RT-WIFI sur le plan du bâtiment RT"> -->
+
+      <h3>Apprentissages critiques</h3>
+      <ul class="ac">
+        <li class="a-completer">AC2x.0x — à recopier depuis le référentiel</li>
+      </ul>
+
+      <h3>Difficultés et solutions</h3>
+      <p class="brouillon">Sur un graphique en mW, seul le réseau le plus fort restait visible : il est environ 600 000 fois plus puissant que le plus faible (-36 dBm contre -94 dBm). J'ai compris pourquoi on utilise une échelle logarithmique, le dBm, qui permet de voir sur le même graphique des signaux forts et des signaux très faibles.</p>
+      <p class="a-completer">Ajoute un problème rencontré sur le terrain si tu en as eu un (choix des points de mesure, valeurs qui varient…).</p>
+
+      <h3>Ce que j'en retiens</h3>
+      <p class="brouillon">Je sais relever et lire un spectre WiFi. En 2,4 GHz, le canal 1 était le plus chargé aux deux points, alors qu'en 5 GHz les réseaux sont répartis sur beaucoup plus de canaux. RT-WIFI est fort vers B et C, et très faible vers D (-95 dBm). Ma carte reste approximative : les points intermédiaires supposent que la puissance varie régulièrement, ce qui n'est pas vrai à cause des murs. Pour l'audit, il faudra mesurer plus de points.</p>
+
+      <div class="en-clair">
+        <h3>En clair</h3>
+        <p class="brouillon">J'ai mesuré la qualité du WiFi à plusieurs endroits d'un bâtiment et dessiné sur le plan les zones où il passe bien et celles où il passe mal. C'est ce qu'il faut faire quand des employés se plaignent que « le WiFi ne marche pas » dans certaines pièces : trouver où est le problème avant d'acheter du matériel. J'ai aussi repéré des réseaux sans mot de passe, qui posent un risque pour la sécurité.</p>
+      </div>
+
+      <a class="bouton" href="traces/connecter/Sun_CHAN-THIEN-LONG_SAE_1.03_TP1.pdf" target="_blank">Voir le compte rendu (PDF)</a>
+    </article>
+
+    <!-- ========== Mesures dBm ========== -->
+    <article class="carte trace" id="wifi-dbm">
+      <div class="trace-entete">
+        <h2>Puissance du signal WiFi en fonction de la distance</h2>
+        <span class="type sae">SAÉ 1.03</span>
+      </div>
+      <p class="meta">Compte rendu de mesures · <span class="a-completer">seul ou en groupe ? date ?</span></p>
+
+      <h3>Contexte</h3>
+      <p class="brouillon">La puissance d'un signal WiFi baisse quand on s'éloigne de la borne. On la mesure en dBm : 0 dBm correspond à 1 mW, et plus la valeur est négative, plus le signal est faible. L'objectif était de mesurer cette baisse sur le réseau RT-WIFI et de vérifier si un modèle de calcul permet de la prévoir.</p>
+
+      <h3>Ce que j'ai fait</h3>
+      <p class="brouillon">J'ai mesuré la puissance de RT-WIFI en trois points alignés (A, B, C), en m'éloignant de la borne : -61, -86 puis -91 dBm. J'ai vérifié qu'il s'agissait de la même borne grâce à son adresse MAC, et mesuré les distances sur Géoportail (48,55 m de A à C). Avec le modèle d'affaiblissement log-distance, j'ai calculé l'exposant n ≈ 1,8 à partir des points A et B, puis prévu la puissance en C : -91,4 dBm calculés pour -91 dBm mesurés, soit 0,4 dB d'écart. J'ai enfin estimé la puissance entre les points.</p>
+      <p class="a-completer">Ajoute une capture de WiFi Analyzer ou le tableau des mesures.</p>
+
+      <h3>Apprentissages critiques</h3>
+      <ul class="ac">
+        <li class="a-completer">AC2x.0x — à recopier depuis le référentiel</li>
+      </ul>
+
+      <h3>Difficultés et solutions</h3>
+      <p class="brouillon">La position exacte de la borne n'était pas connue. J'ai considéré qu'elle était au point A, où le signal est le plus fort, et pris 1 m comme distance de référence. C'est une approximation, qui influence la valeur de n.</p>
+      <p class="a-completer">Vérifie que ça correspond à ce que tu as vécu, ou remplace par un autre problème.</p>
+
+      <h3>Ce que j'en retiens</h3>
+      <p class="brouillon">Le signal baisse vite près de la borne, puis de moins en moins vite, car l'affaiblissement suit le logarithme de la distance. Vers -90 dBm, la connexion devient difficile. Un modèle simple, calé sur deux mesures, a suffi à prévoir la troisième à 0,4 dB près : je pourrai m'en servir pour estimer la portée d'une borne dans l'audit.</p>
+
+      <div class="en-clair">
+        <h3>En clair</h3>
+        <p class="brouillon">J'ai mesuré comment le WiFi s'affaiblit quand on s'éloigne de la borne, et j'ai utilisé un calcul qui prévoit la qualité du signal à un endroit sans avoir à s'y rendre. Concrètement, ça sert à savoir jusqu'où une borne suffit et où il faut en ajouter une, avant d'acheter du matériel.</p>
+      </div>
+
+      <a class="bouton" href="traces/connecter/compte_rendu_wifi_dbm.pdf" target="_blank">Voir le compte rendu (PDF)</a>
+    </article>
+
+    <!-- ========== Audit WiFi (à venir) ========== -->
+    <article class="carte trace" id="audit">
+      <div class="trace-entete">
+        <h2>Audit de couverture WiFi</h2>
+        <span class="type sae">SAÉ 1.03</span>
+      </div>
+      <p class="meta">Rapport final et soutenance (février 2027)</p>
+      <p class="a-completer">Trace à ajouter quand l'audit sera terminé : cartes de couverture (heatmaps), analyse des zones faibles, préconisations, et lien vers le rapport final.</p>
+
+      <div class="en-clair">
+        <h3>En clair</h3>
+        <p class="a-completer">À écrire avec l'audit, sans jargon. Par exemple : j'ai cartographié la couverture WiFi d'un bâtiment, repéré les zones où la connexion passe mal et proposé où placer les bornes pour que tout le monde soit bien connecté.</p>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <a href="administrer.html">← Administrer</a>
+      <a href="programmer.html">Compétence suivante : Programmer →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

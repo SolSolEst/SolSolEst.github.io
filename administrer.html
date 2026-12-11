@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrer — Portfolio BUT R&amp;T</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-administrer">
+
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html">Sun CHAN-THIEN-LONG</a>
+      <ul class="nav">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a class="actif" href="administrer.html">Administrer</a></li>
+        <li><a href="connecter.html">Connecter</a></li>
+        <li><a href="programmer.html">Programmer</a></li>
+        <li><a href="bilan.html">Bilan</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!--
+    LÉGENDE
+    - Surligné en BLEU (class="brouillon") : brouillon rédigé à partir de tes comptes rendus.
+      Relis, corrige, réécris avec tes mots, puis enlève la classe.
+    - Surligné en JAUNE (class="a-completer") : à écrire toi-même (rien dans le compte rendu
+      ne permet de le deviner, ou c'est personnel).
+  -->
+
+  <main class="conteneur">
+
+    <div class="bandeau">
+      <span class="etiquette">Compétence 1</span>
+      <h1>Administrer les réseaux et l'Internet</h1>
+      <p class="sous-titre">Installer, configurer et sécuriser les équipements et les postes d'un réseau d'entreprise.</p>
+    </div>
+
+    <ul class="sommaire">
+      <li><a href="#sae101">SAÉ 1.01 — Mots de passe</a></li>
+      <li><a href="#sae102">SAÉ 1.02 — Initiation réseaux</a></li>
+      <li><a href="#vlan">R1.03 — VLAN et inter-VLAN</a></li>
+      <li><a href="#arp">R1.02 — ARP spoofing</a></li>
+      <li><a href="#acl">R1.08 — Droits et ACL Linux</a></li>
+    </ul>
+
+    <!-- ========== SAÉ 1.01 ========== -->
+    <article class="carte trace" id="sae101">
+      <div class="trace-entete">
+        <h2>Mots de passe : attaques et sécurisation</h2>
+        <span class="type sae">SAÉ 1.01 — TP1</span>
+      </div>
+      <p class="meta">Se sensibiliser à l'hygiène informatique et à la cybersécurité · Groupe TP2 · <span class="a-completer">date ?</span></p>
+
+      <!-- ATTENTION : le compte rendu de ce TP ne contient que la page de titre.
+           Il faut soit le compléter, soit retirer cette trace du portfolio. -->
+
+      <h3>Contexte</h3>
+      <p class="brouillon">Ce premier TP de la SAÉ 1.01 portait sur les mots de passe : comprendre comment un attaquant peut les retrouver, et comment s'en protéger.</p>
+
+      <h3>Ce que j'ai fait</h3>
+      <p class="a-completer">Les attaques testées (dictionnaire, force brute… ?), les outils utilisés, ce que tu as observé (temps pour casser un mot de passe court vs long, etc.), les règles de sécurisation retenues.</p>
+
+      <h3>Apprentissages critiques</h3>
+      <ul class="ac">
+        <li class="a-completer">Code AC à recopier depuis le référentiel</li>
+      </ul>
+
+      <h3>Difficultés et solutions</h3>
+      <p class="a-completer">Un problème précis rencontré et comment tu l'as résolu.</p>
+
+      <h3>Ce que j'en retiens</h3>
+      <p class="a-completer">Ce qui a changé dans ta façon de choisir et de gérer tes propres mots de passe.</p>
+
+      <div class="en-clair">
+        <h3>En clair</h3>
+        <p class="brouillon">J'ai appris comment un pirate devine un mot de passe et quelles règles simples rendent un compte bien plus difficile à pirater. Je peux aider une équipe à adopter les bons réflexes : des mots de passe longs, différents pour chaque compte, et un gestionnaire de mots de passe pour ne pas avoir à les retenir.</p>
+      </div>
+
+      <a class="bouton" href="traces/administrer/SAE1.01_TP1_CHAN-THIEN-LONG_Sun.pdf" target="_blank">Voir le compte rendu (PDF)</a>
+    </article>
+
+    <!-- ========== SAÉ 1.02 ========== -->
+    <article class="carte trace" id="sae102">
+      <div class="trace-entete">
+        <h2>S'initier aux réseaux informatiques</h2>
+        <span class="type sae">SAÉ 1.02 — TP1</span>
+      </div>
+      <p class="meta">Travail individuel · 13 novembre 2026</p>
+
+      <!-- ATTENTION : le compte rendu ne contient que des captures d'écran, sans explication.
+           Le brouillon ci-dessous décrit ce que montrent les captures : vérifie que c'est juste. -->
+
+      <h3>Contexte</h3>
+      <p class="brouillon">Dans ce TP, j'ai travaillé avec plusieurs machines : le poste Linux de la salle, une machine virtuelle Debian et une machine virtuelle Kali. Le but était de relever leur configuration réseau, de les faire communiquer, et de mettre en place un service DHCP.</p>
+
+      <h3>Ce que j'ai fait</h3>
+      <p class="brouillon">J'ai relevé la configuration de chaque machine avec <code>ip a</code> (interfaces, adresses IP, adresses MAC) et la table de voisinage avec <code>ip neigh</code>. Je me suis connecté à distance à une machine en SSH. Sur la VM Debian, j'ai démarré le serveur DHCP <code>isc-dhcp-server</code>, puis j'ai vérifié avec <code>service isc-dhcp-server status</code> qu'il était actif et qu'il distribuait des baux.</p>
+      <p class="a-completer">À compléter : à quoi servait le serveur DHCP dans le TP, quelle plage d'adresses tu as configurée dans dhcpd.conf, et quelle machine a reçu une adresse.</p>
+
+      <h3>Apprentissages critiques</h3>
+      <ul class="ac">
+        <li class="a-completer">Code AC à recopier depuis le référentiel</li>
+      </ul>
+
+      <h3>Difficultés et solutions</h3>
+      <p class="a-completer">Un problème précis rencontré et comment tu l'as résolu. Par exemple : une capture montre l'interface du poste passée en NO-CARRIER (câble débranché ou changé ?). Que s'est-il passé ?</p>
+
+      <h3>Ce que j'en retiens</h3>
+      <p class="brouillon">Je sais lire la configuration réseau d'une machine Linux et vérifier l'état d'un service avec systemd.</p>
+      <p class="a-completer">Ce qu'il te reste à travailler.</p>
+
+      <div class="en-clair">
+        <h3>En clair</h3>
+        <p class="brouillon">J'ai fait communiquer plusieurs ordinateurs et mis en place le service qui donne automatiquement une adresse à chaque appareil qui se connecte : c'est grâce à lui qu'un nouveau poste ou un téléphone accède au réseau sans réglage manuel. J'ai aussi appris à vérifier pas à pas pourquoi une machine n'accède pas au réseau.</p>
+      </div>
+
+      <a class="bouton" href="traces/administrer/SAE102_TP1_CHAN-THIEN-LONG.pdf" target="_blank">Voir le compte rendu (PDF)</a>
+    </article>
+
+    <!-- ========== R1.03 TP2/TP3 ========== -->
+    <article class="carte trace" id="vlan">
+      <div class="trace-entete">
+        <h2>VLAN et routage inter-VLAN</h2>
+        <span class="type">R1.03 — TP2 et TP3</span>
+      </div>
+      <p class="meta">Réseaux locaux et équipements actifs · Travail individuel · 18 et 24 novembre 2026 · Cisco Packet Tracer</p>
+
+      <h3>Contexte</h3>
+      <p class="brouillon">Dans un réseau d'entreprise, on sépare les utilisateurs en VLAN (personnel, étudiants, invités, gestion) pour isoler leur trafic et renforcer la sécurité. Le TP2 consistait à créer ces VLAN sur deux commutateurs Cisco reliés par un lien trunk. Le TP3 consistait à faire communiquer ces VLAN entre eux grâce au routage inter-VLAN.</p>
+
+      <h3>Ce que j'ai fait</h3>
+      <p class="brouillon"><strong>TP2.</strong> J'ai configuré deux commutateurs 2960 : création et nommage des VLAN 10, 20, 30 et 99, affectation des ports en mode access, lien trunk 802.1Q avec le VLAN natif 99, et adresse de gestion sur l'interface VLAN 99. J'ai vérifié chaque étape avec <code>show vlan brief</code> et <code>show interface trunk</code>. Ensuite, j'ai sécurisé l'administration à distance : mot de passe sur les lignes VTY et liste d'accès (ACL) qui n'autorise le Telnet que depuis le VLAN de gestion. J'ai vérifié qu'une connexion depuis le VLAN 20 était bien refusée.</p>
+      <p class="brouillon"><strong>TP3.</strong> J'ai mis en place trois méthodes de routage inter-VLAN : un routeur avec une interface par VLAN, puis un « router on a stick » avec des sous-interfaces 802.1Q sur un seul lien trunk, et enfin un commutateur multicouche (SVI et <code>ip routing</code>). Pour chaque méthode, j'ai contrôlé la table de routage et testé la connectivité entre VLAN avec des pings.</p>
+
+      <h3>Apprentissages critiques</h3>
+      <ul class="ac">
+        <li class="a-completer">Code AC à recopier depuis le référentiel</li>
+      </ul>
+
+      <h3>Difficultés et solutions</h3>
+      <p class="brouillon">Après avoir déplacé le port de PC1 dans le VLAN 20, le ping vers PC2 échouait toujours. J'ai compris que PC1 avait gardé son adresse IP de l'ancien sous-réseau : il faut que le VLAN et l'adressage IP correspondent. Après avoir changé son adresse en 172.17.20.21, le ping a fonctionné.</p>
+      <p class="brouillon">Dans l'activité sur le commutateur multicouche, les noms de VLAN en français n'étaient pas acceptés par la correction automatique. J'ai repris les noms déjà utilisés sur les autres commutateurs (Staff, Student, Faculty).</p>
+
+      <h3>Ce que j'en retiens</h3>
+      <p class="brouillon">Je sais segmenter un réseau en VLAN, configurer un trunk et choisir une méthode de routage inter-VLAN. J'ai aussi appris à lire les résultats d'un test. Par exemple, le TTL passe de 128 à 127 quand le paquet traverse le routeur, et le premier ping est souvent perdu à cause de la requête ARP.</p>
+      <p class="a-completer">Ce qu'il te reste à travailler. Par exemple : la partie 4.5 du TP3 (capture Wireshark sur matériel réel) n'a pas été faite.</p>
+
+      <div class="en-clair">
+        <h3>En clair</h3>
+        <p class="brouillon">J'ai organisé un réseau pour que chaque public (personnel, étudiants, invités) ait son propre espace : un invité connecté au réseau ne peut pas accéder aux machines du personnel. J'ai aussi fait en sorte que seul le service informatique puisse modifier les équipements à distance. J'ai testé chaque cas avant de considérer le travail terminé.</p>
+      </div>
+
+      <a class="bouton" href="traces/administrer/R103_TP2_Sun-CHAN-THIEN-LONG.pdf" target="_blank">Compte rendu TP2 (PDF)</a>
+      <a class="bouton" href="traces/administrer/R103_TP3_Sun-CHAN-THIEN-LONG.pdf" target="_blank">Compte rendu TP3 (PDF)</a>
+    </article>
+
+    <!-- ========== R1.02 TP4 ========== -->
+    <article class="carte trace" id="arp">
+      <div class="trace-entete">
+        <h2>Attaque de l'homme du milieu par ARP spoofing</h2>
+        <span class="type">R1.02 — TP4</span>
+      </div>
+      <p class="meta">Principes et architecture des réseaux · Travail individuel · 17 novembre 2026</p>
+
+      <h3>Contexte</h3>
+      <p class="brouillon">Le protocole ARP associe une adresse IP à une adresse MAC, mais il ne vérifie pas qui envoie les réponses. Le but du TP était de profiter de cette faiblesse pour intercepter le trafic d'une machine victime, puis de proposer des moyens de s'en protéger. Le réseau de test utilisait un routeur ASUS, mon poste comme victime et une VM Kali comme attaquant.</p>
+
+      <h3>Ce que j'ai fait</h3>
+      <p class="brouillon">Sur Kali, j'ai activé le routage IP pour que l'attaque reste transparente. J'ai ensuite lancé <code>arpspoof</code> dans les deux sens, vers la victime et vers la passerelle. J'ai prouvé l'interception de quatre façons :</p>
+      <ul class="brouillon">
+        <li>la table ARP de la victime associait l'adresse de la passerelle à la MAC de Kali ;</li>
+        <li>dans Wireshark, chaque ping apparaissait deux fois, avec un TTL de 64 puis de 63 ;</li>
+        <li>le <code>traceroute</code> montrait un saut supplémentaire avant la passerelle ;</li>
+        <li>les requêtes HTTP de la victime étaient lisibles en clair.</li>
+      </ul>
+      <p class="brouillon">Après l'arrêt de l'attaque, j'ai vérifié que tout était revenu à la normale.</p>
+
+      <h3>Apprentissages critiques</h3>
+      <ul class="ac">
+        <li class="a-completer">Code AC à recopier depuis le référentiel</li>
+      </ul>
+
+      <h3>Difficultés et solutions</h3>
+      <p class="a-completer">Un problème précis rencontré pendant le TP et comment tu l'as résolu (installation de Kali, mode réseau de la VM, choix de l'interface, filtre Wireshark…).</p>
+
+      <h3>Ce que j'en retiens</h3>
+      <p class="brouillon">Sur un réseau local, une attaque peut passer inaperçue : la victime garde sa connexion et 0 % de perte. Pour se protéger, on peut utiliser des entrées ARP statiques, la détection avec arpwatch, le Dynamic ARP Inspection sur les commutateurs, et surtout le chiffrement (HTTPS, SSH, VPN), qui rend le trafic intercepté illisible.</p>
+
+      <div class="en-clair">
+        <h3>En clair</h3>
+        <p class="brouillon">J'ai montré comment une personne connectée au même réseau, par exemple un WiFi partagé, peut lire ce qu'envoie un collègue sans qu'il s'en rende compte : sa connexion continue de marcher normalement. Je sais expliquer ce risque à des non-informaticiens, ainsi que les gestes qui l'évitent, comme utiliser des sites en HTTPS ou un VPN.</p>
+      </div>
+
+      <a class="bouton" href="traces/administrer/R102_TP4_Sun-CHAN-THIEN-LONG.pdf" target="_blank">Voir le compte rendu (PDF)</a>
+    </article>
+
+    <!-- ========== R1.08 TD4 ========== -->
+    <article class="carte trace" id="acl">
+      <div class="trace-entete">
+        <h2>Droits d'accès et ACL sous Linux</h2>
+        <span class="type">R1.08 — TD4</span>
+      </div>
+      <p class="meta">Systèmes d'exploitation · Travail individuel · 13 novembre 2026 · VM Linux</p>
+
+      <h3>Contexte</h3>
+      <p class="brouillon">Il fallait partager le répertoire <code>/home/projet1</code> entre un utilisateur, un étudiant d'un autre groupe et tout le groupe BUT3, sans que les autres étudiants y aient accès. Les permissions classiques ne suffisent pas, car un répertoire n'a qu'un seul groupe propriétaire. On utilise donc les ACL.</p>
+
+      <h3>Ce que j'ai fait</h3>
+      <p class="brouillon">J'ai appliqué le principe du moindre privilège. J'ai d'abord fermé le répertoire à tout le monde (<code>chmod 700</code>), puis j'ai donné les droits aux seules personnes autorisées avec <code>setfacl</code>. J'ai ajouté des ACL par défaut pour que les nouveaux fichiers soient partagés automatiquement. J'ai testé les accès avec les six comptes et noté les résultats dans un tableau (attendu / obtenu). Enfin, j'ai modifié et supprimé des ACL (<code>-x</code>, <code>-b</code>).</p>
+
+      <h3>Apprentissages critiques</h3>
+      <ul class="ac">
+        <li class="a-completer">Code AC à recopier depuis le référentiel</li>
+      </ul>
+
+      <h3>Difficultés et solutions</h3>
+      <p class="brouillon">Dans l'exercice de dépannage, les utilisateurs autorisés ne pouvaient plus créer de fichier alors que leurs entrées ACL étaient en rwx. En lisant <code>getfacl</code>, j'ai vu que le masque valait r-x et limitait les droits effectifs. Je l'ai corrigé avec <code>setfacl -m m::rwx</code>.</p>
+      <p class="brouillon">J'ai aussi remarqué que <code>setfacl -x</code> sans <code>-d</code> retire l'entrée d'accès mais laisse l'entrée par défaut.</p>
+
+      <h3>Ce que j'en retiens</h3>
+      <p class="brouillon">Je sais partager un répertoire entre plusieurs utilisateurs et groupes de façon précise. Quand un accès ne marche pas comme prévu, il faut vérifier trois choses : l'entrée de l'utilisateur, le masque (#effective) et le droit de traversée x des répertoires parents.</p>
+
+      <div class="en-clair">
+        <h3>En clair</h3>
+        <p class="brouillon">J'ai mis en place un dossier partagé où seules les personnes concernées ont accès, et j'ai vérifié chaque compte un par un. C'est le même besoin que pour les dossiers RH, comptables ou clients de n'importe quelle entreprise. Quand l'accès ne marchait pas, j'ai trouvé la cause avec méthode au lieu de tout ouvrir à tout le monde.</p>
+      </div>
+
+      <a class="bouton" href="traces/administrer/R1.08_TD4_Sun-CHAN-THIEN-LONG.pdf" target="_blank">Voir le compte rendu (PDF)</a>
+    </article>
+
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <span>Sun CHAN-THIEN-LONG — BUT R&amp;T 1re année, 2026-2027</span>
+      <a href="connecter.html">Compétence suivante : Connecter →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

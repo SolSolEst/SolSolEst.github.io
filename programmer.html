@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programmer — Portfolio BUT R&amp;T</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-programmer">
+
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html">Sun CHAN-THIEN-LONG</a>
+      <ul class="nav">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="administrer.html">Administrer</a></li>
+        <li><a href="connecter.html">Connecter</a></li>
+        <li><a class="actif" href="programmer.html">Programmer</a></li>
+        <li><a href="bilan.html">Bilan</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!--
+    LÉGENDE
+    - Surligné en BLEU (class="brouillon") : brouillon rédigé à partir de ton code.
+      Relis, corrige, réécris avec tes mots, puis enlève la classe.
+    - Surligné en JAUNE (class="a-completer") : à écrire toi-même.
+  -->
+
+  <main class="conteneur">
+
+    <div class="bandeau">
+      <span class="etiquette">Compétence 3</span>
+      <h1>Créer des outils et applications informatiques pour les R&amp;T</h1>
+      <p class="sous-titre">Concevoir, écrire et tester des programmes et des pages web.</p>
+    </div>
+
+    <ul class="sommaire">
+      <li><a href="#bataille">SAÉ 1.05 — Bataille navale en C</a></li>
+      <li><a href="#portfolio">Ce portfolio</a></li>
+    </ul>
+
+    <!-- ========== SAÉ 1.05 ========== -->
+    <article class="carte trace" id="bataille">
+      <div class="trace-entete">
+        <h2>Jeu de bataille navale en C</h2>
+        <span class="type sae">SAÉ 1.05</span>
+      </div>
+      <p class="meta">Traiter des données · <span class="a-completer">seul ou en groupe ? date ?</span></p>
+
+      <h3>Contexte</h3>
+      <p class="brouillon">Le but était d'écrire en langage C un jeu de bataille navale qui se joue dans le terminal. L'ordinateur cache trois bateaux d'une case sur une grille, et le joueur tire case par case jusqu'à tous les couler. Après chaque tir, le programme indique combien de bateaux se trouvent sur la même ligne et sur la même colonne, ce qui aide à les trouver.</p>
+      <p class="a-completer">L'ancienne consigne parlait de flottes et d'historique lus dans des fichiers CSV : ton code ne le fait pas. Vérifie ce que demandait le sujet et précise ce que tu as fait.</p>
+
+      <h3>Ce que j'ai fait</h3>
+      <p class="brouillon">J'ai découpé le programme en petites fonctions, chacune avec un rôle précis : choix de la taille de la grille (jusqu'à 20 × 20), placement aléatoire des bateaux sans qu'ils se chevauchent, affichage de la grille, saisie du tir, test « touché » et indices sur la ligne et la colonne. La grille est un tableau à deux dimensions : H pour une case pas encore jouée, O pour un tir dans l'eau, X pour un bateau touché. Toutes les saisies sont contrôlées : le programme redemande tant que la valeur n'est pas un nombre valide. Un mode DEBUG affiche la position des bateaux pour tester rapidement.</p>
+
+      <p class="brouillon">Extrait : la saisie protégée, qui redemande tant que la valeur n'est pas un entier valide.</p>
+<pre><code>int saisieentier(const char *invite, int min, int max)
+{
+    int valeur, n;
+
+    do {
+        printf("%s (%d-%d) : ", invite, min, max);
+        n = scanf("%d", &amp;valeur);
+        if (n == EOF)
+            exit(EXIT_FAILURE);
+        scanf("%*[^\n]");   /* vide le reste de la ligne */
+        getchar();          /* consomme le '\n' */
+    } while (n != 1 || valeur &lt; min || valeur &gt; max);
+
+    return valeur;
+}</code></pre>
+
+      <h3>Apprentissages critiques</h3>
+      <ul class="ac">
+        <li class="a-completer">AC3x.0x — à recopier depuis le référentiel</li>
+      </ul>
+
+      <h3>Difficultés et solutions</h3>
+      <p class="brouillon">Quand on tapait une lettre au lieu d'un nombre, scanf échouait et la saisie se bloquait. J'ai écrit la fonction saisieentier, qui vide le reste de la ligne et redemande tant que la valeur n'est pas un entier dans les bornes. J'ai aussi géré le tir sur une case déjà jouée : le programme demande de rejouer sans compter l'essai.</p>
+      <p class="a-completer">Je l'ai déduit de ton code : vérifie que c'est un problème que tu as vraiment rencontré, sinon raconte un vrai bug.</p>
+
+      <h3>Ce que j'en retiens</h3>
+      <p class="brouillon">Je sais découper un problème en fonctions, manipuler des tableaux à deux dimensions et rendre un programme robuste face aux erreurs de saisie.</p>
+      <p class="a-completer">Ce que tu dois encore travailler (lecture de fichiers, structures, bateaux de plusieurs cases…).</p>
+
+      <div class="en-clair">
+        <h3>En clair</h3>
+        <p class="brouillon">J'ai conçu un petit jeu complet, de l'idée au programme qui fonctionne : je sais découper un problème en étapes simples, prévoir les erreurs de l'utilisateur et tester mon travail. C'est la même démarche que pour automatiser une tâche répétitive ou créer un petit outil qui fait gagner du temps à une équipe.</p>
+      </div>
+
+      <a class="bouton" href="traces/programmer/bataille_navale.c" target="_blank">Voir le code source</a>
+    </article>
+
+    <!-- ========== Ce portfolio ========== -->
+    <article class="carte trace" id="portfolio">
+      <div class="trace-entete">
+        <h2>Ce portfolio</h2>
+        <span class="type">Projet personnel</span>
+      </div>
+      <p class="meta">HTML et CSS, sans framework</p>
+
+      <h3>Ce que j'ai fait</h3>
+      <p class="a-completer">Ce que tu as modifié ou ajouté toi-même dans le site (textes, couleurs, mise en page, mise en ligne sur GitHub Pages…). Sois honnête sur la part que tu as faite toi-même : on peut te la demander à l'oral.</p>
+
+      <h3>Ce que j'en retiens</h3>
+      <p class="a-completer">Par exemple : organiser un site sur plusieurs pages, réutiliser une même feuille de style, publier un site en ligne.</p>
+
+      <div class="en-clair">
+        <h3>En clair</h3>
+        <p class="a-completer">Sans jargon. Par exemple : je sais créer et mettre en ligne un site simple et lisible sur plusieurs pages, comme une vitrine pour une petite entreprise ou une association.</p>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <a href="connecter.html">← Connecter</a>
+      <a href="bilan.html">Bilan →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

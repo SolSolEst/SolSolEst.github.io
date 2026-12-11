@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilan — Portfolio BUT R&amp;T</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html">Sun CHAN-THIEN-LONG</a>
+      <ul class="nav">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="administrer.html">Administrer</a></li>
+        <li><a href="connecter.html">Connecter</a></li>
+        <li><a href="programmer.html">Programmer</a></li>
+        <li><a class="actif" href="bilan.html">Bilan</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!--
+    LÉGENDE
+    - Surligné en BLEU (class="brouillon") : brouillon rédigé à partir de tes traces.
+      Le niveau proposé pour chaque compétence est une suggestion : c'est ton avis qui compte.
+    - Surligné en JAUNE (class="a-completer") : à écrire toi-même.
+  -->
+
+  <main class="conteneur">
+
+    <div class="bandeau">
+      <span class="etiquette">Bilan</span>
+      <h1>Bilan de ma première année</h1>
+      <p class="sous-titre">Ce que j'ai acquis, ce qu'il me reste à travailler et mes objectifs pour la suite.</p>
+    </div>
+
+    <section>
+      <h2>Où j'en suis dans chaque compétence</h2>
+      <p class="a-completer">Le niveau indiqué pour chaque compétence est une proposition tirée de tes traces. Change-le si tu ne te reconnais pas dedans.</p>
+      <div class="grille">
+        <div class="carte competence administrer">
+          <h3>Administrer — à l'aise</h3>
+          <p class="brouillon">C'est la compétence où j'ai le plus de traces. Je sais segmenter un réseau en VLAN, faire communiquer ces VLAN entre eux, gérer finement les droits d'accès sous Linux et montrer une attaque sur un réseau local pour mieux m'en protéger. Mes comptes rendus de SAÉ 1.01 et 1.02 sont encore incomplets : il me reste à mieux documenter ce que je fais.</p>
+        </div>
+        <div class="carte competence connecter">
+          <h3>Connecter — en progrès</h3>
+          <p class="brouillon">Je sais relever un spectre WiFi, convertir des puissances, mesurer l'affaiblissement du signal et le comparer à un modèle de calcul. Mes cartes de couverture restent approximatives, car elles reposent sur peu de points de mesure. L'audit WiFi de février sera l'occasion d'aller plus loin.</p>
+        </div>
+        <div class="carte competence programmer">
+          <h3>Programmer — à renforcer</h3>
+          <p class="brouillon">Je sais écrire un programme complet en C, découpé en fonctions, avec des saisies contrôlées. Mais je n'ai qu'un projet à montrer, et il ne lit ni n'écrit de fichiers. C'est la compétence où je dois pratiquer le plus.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Mes points forts</h2>
+      <div class="carte">
+        <ul class="savoir-faire">
+          <li><strong>Je dépanne avec méthode.</strong> <span class="brouillon">Quand un ping échouait après un changement de VLAN, j'ai trouvé que l'adresse IP ne correspondait plus au réseau. Quand des utilisateurs ne pouvaient plus écrire dans un dossier partagé, j'ai trouvé le masque qui bloquait. Dans les deux cas, j'ai cherché la cause au lieu de tout recommencer (<a href="administrer.html#vlan">VLAN</a>, <a href="administrer.html#acl">ACL</a>).</span></li>
+          <li><strong>Je vérifie mon travail.</strong> <span class="brouillon">Je teste chaque cas et je compare le résultat attendu au résultat obtenu : six comptes testés un par un pour les droits d'accès, quatre preuves différentes pour l'attaque ARP, une mesure comparée au calcul pour le WiFi (<a href="administrer.html#arp">ARP spoofing</a>, <a href="connecter.html#wifi-dbm">mesures en dBm</a>).</span></li>
+          <li><strong>Je comprends les enjeux de sécurité.</strong> <span class="brouillon">Je sais pourquoi on limite les accès, comment une attaque peut passer inaperçue sur un réseau local, et quels gestes simples protègent une équipe (<a href="administrer.html#sae101">SAÉ 1.01</a>, <a href="administrer.html#arp">ARP spoofing</a>).</span></li>
+        </ul>
+        <p class="a-completer">Garde les deux ou trois qui te ressemblent le plus, et ajoute un point fort personnel si tu en as un (curiosité, travail en équipe, persévérance…).</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Mes axes d'amélioration</h2>
+      <div class="carte">
+        <ul class="savoir-faire">
+          <li><strong>Mieux documenter.</strong> <span class="brouillon">Certains de mes comptes rendus ne contiennent qu'une page de titre ou des captures sans explication. Je veux prendre l'habitude d'expliquer chaque étape au moment où je la fais, pour qu'un autre puisse reproduire mon travail.</span></li>
+          <li><strong>Programmer davantage.</strong> <span class="brouillon">Je veux apprendre à lire et écrire des fichiers, à utiliser des structures, et réaliser un petit outil utile, par exemple un script qui automatise une tâche réseau.</span></li>
+          <li><strong>Passer du simulateur au matériel réel.</strong> <span class="brouillon">Une partie du TP3 sur les VLAN (la capture Wireshark sur du vrai matériel) n'a pas été faite. Je veux refaire ce type de manipulation sur de vrais équipements.</span></li>
+          <li><strong>Mesurer plus finement.</strong> <span class="brouillon">Pour l'audit WiFi, je veux prendre plus de points de mesure plutôt que d'estimer les valeurs entre deux points.</span></li>
+        </ul>
+        <p class="a-completer">Pour chaque axe, précise comment tu comptes t'y prendre (TP à refaire, projet perso, cours en ligne, certification…).</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Mes objectifs pour la suite</h2>
+      <div class="carte">
+        <p class="a-completer">Le parcours de BUT2 visé, le stage que tu cherches, les compétences que tu veux développer.</p>
+        <p class="brouillon">Pour mon stage, je ne vise pas seulement les entreprises spécialisées en réseaux. Toute structure qui a des postes, un WiFi et des données à protéger a besoin de quelqu'un qui sait faire fonctionner et sécuriser son informatique au quotidien. Je veux y apprendre à travailler avec des utilisateurs qui ne sont pas du métier : comprendre leur besoin, régler leur problème et leur expliquer simplement ce que j'ai fait.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <a href="programmer.html">← Programmer</a>
+      <span>Sun CHAN-THIEN-LONG — BUT R&amp;T 1re année, 2026-2027</span>
+    </div>
+  </footer>
+
+</body>
+</html>
